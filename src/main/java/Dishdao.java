@@ -60,21 +60,36 @@ public class Dishdao
        return list;
     }
 
-    //新增菜品
+    //新增菜品，编号取最小空缺，保证连续
     public boolean add(Dish p)
     {
        Connection conn=null;
        PreparedStatement ps=null;
-       String sql="INSERT INTO dishes(name,category,price,taste,stall,sales,intro) VALUES(?,?,?,?,?,?,?)";
+       String sql="INSERT INTO dishes(id,name,category,price,taste,stall,sales,intro) VALUES(?,?,?,?,?,?,?,?)";
        try
        {
           conn=Dbutil.getConnection();
           ps=conn.prepareStatement(sql);
-          setParams(ps,p);
+          ps.setInt(1,nextId(conn));
+          setParams(ps,p,2);
           return ps.executeUpdate()>0;
        }
        catch(SQLException e) { e.printStackTrace(); return false; }
        finally { Dbutil.close(conn,ps); }
+    }
+
+    //从1开始找第一个没被占用的编号，补上删除留下的空位
+    private int nextId(Connection conn) throws SQLException
+    {
+       List<Integer> ids=new ArrayList<>();
+       try(Statement st=conn.createStatement();
+           ResultSet rs=st.executeQuery("SELECT id FROM dishes ORDER BY id"))
+       {
+          while(rs.next()) ids.add(rs.getInt(1));
+       }
+       int id=1;
+       for(int x:ids) if(x==id) id++; else break;
+       return id;
     }
 
     //按编号修改菜品
@@ -87,7 +102,7 @@ public class Dishdao
        {
           conn=Dbutil.getConnection();
           ps=conn.prepareStatement(sql);
-          int i=setParams(ps,p);
+          int i=setParams(ps,p,1);
           ps.setInt(i,p.getId());
           return ps.executeUpdate()>0;
        }
@@ -95,10 +110,9 @@ public class Dishdao
        finally { Dbutil.close(conn,ps); }
     }
 
-    //按顺序填菜品的7个字段，返回下一个参数位置
-    private int setParams(PreparedStatement ps,Dish p) throws SQLException
+    //从指定位置起按顺序填菜品的7个字段，返回下一个参数位置
+    private int setParams(PreparedStatement ps,Dish p,int i) throws SQLException
     {
-       int i=1;
        ps.setString(i++,p.getName());
        ps.setString(i++,p.getCategory());
        ps.setInt(i++,p.getPrice());
