@@ -1,5 +1,6 @@
 -- 校园食堂外卖点餐推荐系统 数据库初始化脚本
 -- MySQL 8.0+, 账号 admin/1234567, user01/1234567, user02~user20/123456
+SET NAMES utf8mb4;
 
 CREATE DATABASE IF NOT EXISTS dating_system DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 USE dating_system;
@@ -17,7 +18,7 @@ CREATE TABLE `users` (
   `role` varchar(20) NOT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `username` (`username`)
-) ENGINE=InnoDB AUTO_INCREMENT=28 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=22 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 INSERT INTO users (`id`, `username`, `password`, `role`) VALUES (1, 'admin', '1234567', 'admin');
 INSERT INTO users (`id`, `username`, `password`, `role`) VALUES (2, 'user01', '1234567', 'member');
@@ -30,16 +31,16 @@ INSERT INTO users (`id`, `username`, `password`, `role`) VALUES (8, 'user07', '1
 INSERT INTO users (`id`, `username`, `password`, `role`) VALUES (9, 'user08', '123456', 'member');
 INSERT INTO users (`id`, `username`, `password`, `role`) VALUES (10, 'user09', '123456', 'member');
 INSERT INTO users (`id`, `username`, `password`, `role`) VALUES (11, 'user10', '123456', 'member');
-INSERT INTO users (`id`, `username`, `password`, `role`) VALUES (17, 'user11', '123456', 'member');
-INSERT INTO users (`id`, `username`, `password`, `role`) VALUES (18, 'user12', '123456', 'member');
-INSERT INTO users (`id`, `username`, `password`, `role`) VALUES (19, 'user13', '123456', 'member');
-INSERT INTO users (`id`, `username`, `password`, `role`) VALUES (20, 'user14', '123456', 'member');
-INSERT INTO users (`id`, `username`, `password`, `role`) VALUES (21, 'user15', '123456', 'member');
-INSERT INTO users (`id`, `username`, `password`, `role`) VALUES (22, 'user16', '123456', 'member');
-INSERT INTO users (`id`, `username`, `password`, `role`) VALUES (23, 'user17', '123456', 'member');
-INSERT INTO users (`id`, `username`, `password`, `role`) VALUES (24, 'user18', '123456', 'member');
-INSERT INTO users (`id`, `username`, `password`, `role`) VALUES (25, 'user19', '123456', 'member');
-INSERT INTO users (`id`, `username`, `password`, `role`) VALUES (26, 'user20', '123456', 'member');
+INSERT INTO users (`id`, `username`, `password`, `role`) VALUES (12, 'user11', '123456', 'member');
+INSERT INTO users (`id`, `username`, `password`, `role`) VALUES (13, 'user12', '123456', 'member');
+INSERT INTO users (`id`, `username`, `password`, `role`) VALUES (14, 'user13', '123456', 'member');
+INSERT INTO users (`id`, `username`, `password`, `role`) VALUES (15, 'user14', '123456', 'member');
+INSERT INTO users (`id`, `username`, `password`, `role`) VALUES (16, 'user15', '123456', 'member');
+INSERT INTO users (`id`, `username`, `password`, `role`) VALUES (17, 'user16', '123456', 'member');
+INSERT INTO users (`id`, `username`, `password`, `role`) VALUES (18, 'user17', '123456', 'member');
+INSERT INTO users (`id`, `username`, `password`, `role`) VALUES (19, 'user18', '123456', 'member');
+INSERT INTO users (`id`, `username`, `password`, `role`) VALUES (20, 'user19', '123456', 'member');
+INSERT INTO users (`id`, `username`, `password`, `role`) VALUES (21, 'user20', '123456', 'member');
 -- users: 21 rows
 
 CREATE TABLE `dishes` (
@@ -99,16 +100,16 @@ INSERT INTO preferences (`id`, `user_id`, `want_category`, `want_min_price`, `wa
 INSERT INTO preferences (`id`, `user_id`, `want_category`, `want_min_price`, `want_max_price`, `want_taste`, `want_stall`) VALUES (8, 9, '饮品', 3, 10, '甜', '5号窗口');
 INSERT INTO preferences (`id`, `user_id`, `want_category`, `want_min_price`, `want_max_price`, `want_taste`, `want_stall`) VALUES (9, 10, '饮品', 5, 15, '甜', '5号窗口');
 INSERT INTO preferences (`id`, `user_id`, `want_category`, `want_min_price`, `want_max_price`, `want_taste`, `want_stall`) VALUES (10, 11, '荤菜', 10, 22, '辣', '6号窗口');
-INSERT INTO preferences (`id`, `user_id`, `want_category`, `want_min_price`, `want_max_price`, `want_taste`, `want_stall`) VALUES (11, 17, '主食', 8, 16, '不辣', '4号窗口');
-INSERT INTO preferences (`id`, `user_id`, `want_category`, `want_min_price`, `want_max_price`, `want_taste`, `want_stall`) VALUES (12, 18, '素菜', 6, 14, '清淡', '3号窗口');
-INSERT INTO preferences (`id`, `user_id`, `want_category`, `want_min_price`, `want_max_price`, `want_taste`, `want_stall`) VALUES (13, 19, '荤菜', 15, 30, '不辣', '1号窗口');
-INSERT INTO preferences (`id`, `user_id`, `want_category`, `want_min_price`, `want_max_price`, `want_taste`, `want_stall`) VALUES (14, 20, '主食', 8, 18, '辣', '2号窗口');
-INSERT INTO preferences (`id`, `user_id`, `want_category`, `want_min_price`, `want_max_price`, `want_taste`, `want_stall`) VALUES (15, 21, '甜点', 5, 12, '甜', '5号窗口');
-INSERT INTO preferences (`id`, `user_id`, `want_category`, `want_min_price`, `want_max_price`, `want_taste`, `want_stall`) VALUES (16, 22, '荤菜', 15, 30, '辣', '6号窗口');
-INSERT INTO preferences (`id`, `user_id`, `want_category`, `want_min_price`, `want_max_price`, `want_taste`, `want_stall`) VALUES (17, 23, '素菜', 3, 10, '清淡', '3号窗口');
-INSERT INTO preferences (`id`, `user_id`, `want_category`, `want_min_price`, `want_max_price`, `want_taste`, `want_stall`) VALUES (18, 24, '主食', 6, 15, '不辣', '4号窗口');
-INSERT INTO preferences (`id`, `user_id`, `want_category`, `want_min_price`, `want_max_price`, `want_taste`, `want_stall`) VALUES (19, 25, '甜点', 8, 18, '甜', '5号窗口');
-INSERT INTO preferences (`id`, `user_id`, `want_category`, `want_min_price`, `want_max_price`, `want_taste`, `want_stall`) VALUES (20, 26, '荤菜', 12, 25, '微辣', '6号窗口');
+INSERT INTO preferences (`id`, `user_id`, `want_category`, `want_min_price`, `want_max_price`, `want_taste`, `want_stall`) VALUES (11, 12, '主食', 8, 16, '不辣', '4号窗口');
+INSERT INTO preferences (`id`, `user_id`, `want_category`, `want_min_price`, `want_max_price`, `want_taste`, `want_stall`) VALUES (12, 13, '素菜', 6, 14, '清淡', '3号窗口');
+INSERT INTO preferences (`id`, `user_id`, `want_category`, `want_min_price`, `want_max_price`, `want_taste`, `want_stall`) VALUES (13, 14, '荤菜', 15, 30, '不辣', '1号窗口');
+INSERT INTO preferences (`id`, `user_id`, `want_category`, `want_min_price`, `want_max_price`, `want_taste`, `want_stall`) VALUES (14, 15, '主食', 8, 18, '辣', '2号窗口');
+INSERT INTO preferences (`id`, `user_id`, `want_category`, `want_min_price`, `want_max_price`, `want_taste`, `want_stall`) VALUES (15, 16, '甜点', 5, 12, '甜', '5号窗口');
+INSERT INTO preferences (`id`, `user_id`, `want_category`, `want_min_price`, `want_max_price`, `want_taste`, `want_stall`) VALUES (16, 17, '荤菜', 15, 30, '辣', '6号窗口');
+INSERT INTO preferences (`id`, `user_id`, `want_category`, `want_min_price`, `want_max_price`, `want_taste`, `want_stall`) VALUES (17, 18, '素菜', 3, 10, '清淡', '3号窗口');
+INSERT INTO preferences (`id`, `user_id`, `want_category`, `want_min_price`, `want_max_price`, `want_taste`, `want_stall`) VALUES (18, 19, '主食', 6, 15, '不辣', '4号窗口');
+INSERT INTO preferences (`id`, `user_id`, `want_category`, `want_min_price`, `want_max_price`, `want_taste`, `want_stall`) VALUES (19, 20, '甜点', 8, 18, '甜', '5号窗口');
+INSERT INTO preferences (`id`, `user_id`, `want_category`, `want_min_price`, `want_max_price`, `want_taste`, `want_stall`) VALUES (20, 21, '荤菜', 12, 25, '微辣', '6号窗口');
 -- preferences: 20 rows
 
 SET FOREIGN_KEY_CHECKS = 1;
