@@ -37,5 +37,6 @@
 - `pictures/`：登录背景与暖心驿站图片（运行时按相对路径读取，请勿删除）
 - `pom.xml`：Maven 配置，依赖 `mysql-connector-j 8.4.0`
 - `init.sql`：建库建表 + 初始数据（21 用户 / 20 菜品 / 20 偏好）
+- `check.sql`：常用数据库查看与三表连通核对命令
 - `demo1.jar`：含依赖的可执行 jar
 - `run.bat`：Windows 一键启动脚本
