@@ -123,7 +123,7 @@ public class Dishdao
        return i;
     }
 
-    //按编号删除菜品
+    //按编号删除菜品，并把后面的编号前移补齐，保持连续
     public boolean delete(int id)
     {
        Connection conn=null;
@@ -131,12 +131,54 @@ public class Dishdao
        try
        {
           conn=Dbutil.getConnection();
+          conn.setAutoCommit(false);
           ps=conn.prepareStatement("DELETE FROM dishes WHERE id=?");
           ps.setInt(1,id);
-          return ps.executeUpdate()>0;
+          int n=ps.executeUpdate();
+          if(n>0) compact(conn,id);
+          conn.commit();
+          if(n>0) resetAuto(conn);
+          return n>0;
        }
-       catch(SQLException e) { e.printStackTrace(); return false; }
+       catch(SQLException e)
+       {
+          try { if(conn!=null) conn.rollback(); } catch(SQLException ignored){}
+          e.printStackTrace();
+          return false;
+       }
        finally { Dbutil.close(conn,ps); }
+    }
+
+    //删除后把空位之后的编号逐个减一
+    private void compact(Connection conn,int id) throws SQLException
+    {
+       List<Integer> ids=new ArrayList<>();
+       try(Statement st=conn.createStatement();
+           ResultSet rs=st.executeQuery("SELECT id FROM dishes WHERE id>"+id+" ORDER BY id"))
+       {
+          while(rs.next()) ids.add(rs.getInt(1));
+       }
+       try(PreparedStatement ps=conn.prepareStatement("UPDATE dishes SET id=? WHERE id=?"))
+       {
+          for(int x:ids)
+          {
+             ps.setInt(1,x-1);
+             ps.setInt(2,x);
+             ps.executeUpdate();
+          }
+       }
+    }
+
+    //重置自增，与最大编号衔接
+    private void resetAuto(Connection conn)
+    {
+       try(Statement st=conn.createStatement();
+           ResultSet rs=st.executeQuery("SELECT MAX(id) FROM dishes"))
+       {
+          int max=rs.next()?rs.getInt(1):0;
+          st.executeUpdate("ALTER TABLE dishes AUTO_INCREMENT="+(max+1));
+       }
+       catch(SQLException e) { e.printStackTrace(); }
     }
 
     //按菜名模糊查询
