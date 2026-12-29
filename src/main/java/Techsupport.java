@@ -42,12 +42,31 @@ import javax.swing.*;
          "Do you remember all of this?", 
         "你记住了吗？",
            "Theme: Electrical Engineering. Rise up.", 
-       "主题：带电工科，你崛起吧。"
+       "主题：带电工科，你崛起吧。",
+          "",
+          "",
+        "《大家一起学EE(Electrical Engineering)》",
+          "降临者是一个小小的荧",
+          "小小的荧十分有 力量",
+          "虽然荧降临在 稻妻国",
+          "但荧的专业是 SE(Software Engineering)",
+          "荧的对手叫做 深渊党",
+          "他们把稻妻推向 内战",
+          "但荧的朋友们 会理工",
+          "行动要快快滴 落实到",
+          "梦见月 长野原 雷电真 珊瑚宫",
+          "I'm a conductor",
+          "所有内存都可用",
+          "写程序 焊板子 所有朋友都帮忙",
+          "从南桥到北桥 我就前往稻妻城",
+          "啊~啊~啊~啊~啊~啊~啊~啊~",
+          "",
+          ""
     );
     private final Window owner;
     //传入父窗口，打开时禁用父窗口，关闭时恢复
     public Techsupport(Window owner){
-        super("技术支持",  780,620, false, 2);
+        super("技术支持",  780,720, false, 2);
        this.owner= owner;
          setLocationRelativeTo(owner);
         if(owner!=null) owner.setEnabled(false);

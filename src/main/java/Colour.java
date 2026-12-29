@@ -45,7 +45,6 @@ public class Colour
         public Color tocolor(){
            return new Color(r, g, b);
         }
-
     }
 
 }
