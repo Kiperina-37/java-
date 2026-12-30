@@ -9,6 +9,7 @@ import java.awt.*;
      }
     Combobox(Object[] items){
         super(items);
+        num=items.length;
     }
     //统计选项个数
     public int count(){
@@ -17,18 +18,18 @@ import java.awt.*;
       }
       //加入选项
        public void add(Object item){
-         num++;
          this.addItem(item);
+         num=this.getItemCount();
      }
      //根据引索得到对应选项的名字
      public String get(int index){
-         if(index>num-1||index<0)
+         if(index>this.getItemCount()-1||index<0)
          {
             return null;
          }
 
         Object o = this.getItemAt(index);
-        return o.toString();
+        return o==null?null:o.toString();
     }
     //得到现在选项的引索
        public int getindex(){
@@ -58,10 +59,12 @@ import java.awt.*;
     //根据引索移除选项
     public void removeAt(int index){
         this.removeItemAt(index);
+        num=this.getItemCount();
         nowindex = getindex();
     }
     //移除指定选项
     public void remove(Object item){
         this.removeItem(item);
+        num=this.getItemCount();
     }
   }
